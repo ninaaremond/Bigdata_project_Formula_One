@@ -1,15 +1,6 @@
-# From the uv lab (03.object-storage/lab-1-uv.md): ignore hidden files except the project ones
 .*
 !.gitignore
 !.python-version
+!.gitkeep
 __pycache__/
-# From the S3 lab (03.object-storage/lab-2-s3.md): CSV files are data, not code
 *.csv
-data/
-# Never commit credentials (02.containerization-and-kubernetes/lab-2.md)
-*.env
-# Iceberg data files synced from S3 (only metadata/ may be committed, see 07 lab)
-warehouse/**/data/
-# Helm downloads
-k8s/**/charts/
-k8s/**/Chart.lock
