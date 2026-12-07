@@ -4,3 +4,4 @@
 !.gitkeep
 __pycache__/
 *.csv
+.venv/
