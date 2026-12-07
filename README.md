@@ -42,6 +42,9 @@ The dataset is redistributed in this repository in accordance with the license t
 
 This project analyzes the historical dominance of Formula 1 constructors between 1958 and 2025. It compares official championship points, race victories and podium finishes across seasons and decades. Relative championship points shares are calculated to account for changes in Formula 1 scoring systems over time.
 
+## Research Question
+Which constructor have dominated the different eras of Formula One history, and how had this dominance evolved over time ? 
+
 ## Architecture and Storage
 
 The project follows a Medallion Architecture:
