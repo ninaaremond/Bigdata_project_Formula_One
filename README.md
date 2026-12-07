@@ -4,72 +4,60 @@
 - **Zoé Bousquenaud**
 - **Nina Remondelli**
 
-## Prerequisites
+## Project Objective
 
-- Access to the Onyxia platform (Adaltas).
-- Onyxia S3 object storage credentials.
-- Python and PySpark environment (`vscode-pyspark`).
-- Apache Spark with Apache Iceberg support.
-- Polaris catalog access.
-- Trino SQL engine.
-- DuckDB for independent data validation.
-- AWS CLI configured for Onyxia S3.
+**Research question:** How have Formula 1 performance and competitive dynamics evolved between 1950 and 2025 across drivers, constructors, qualifying sessions, circuits and race reliability?
+
+The project investigates five dimensions:
+1. Historical evolution of races, drivers and constructors.
+2. Driver and constructor performance across seasons and historical periods.
+3. Relationship between qualifying positions and race results.
+4. Performance patterns across circuits, countries and nationalities.
+5. Evolution of race finishes, retirements and reliability.
 
 ## Dataset
 
 - **Name:** Formula 1 Complete Dataset (1950–2026)
 - **Source:** [Kaggle – Formula 1 Complete Dataset](https://www.kaggle.com/datasets/patelris/formula-1-complete-dataset-1950-2026)
-- **Format:** CSV
-- **Raw data size:** 3.36 MB (3.20 MiB, extracted)
-- **Number of files:** 8 CSV files
-- **Analytical period:** 1958–2025
-- **Main files:** `f1_results.csv`, `f1_races.csv`, `f1_constructors.csv`, `f1_constructor_standings.csv`
-- **License:** To be confirmed on Kaggle.
-- **Download date:** [TO COMPLETE]
+- **Format:** 8 CSV files
+- **Extracted raw size:** approximately 3.36 MB
+- **Main analytical period:** 1950–2025
+- **Download date:** December the 7th 2026
+- **License:** [Attribution 4.0 International] (https://creativecommons.org/licenses/by/4.0/)
 
-### Dataset License and Attribution
+The dataset contains race results, qualifying sessions, races, drivers, driver standings, constructors, constructor standings and circuits.
 
-The dataset is distributed under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license.
-
-- **Source:** [Original dataset page](https://www.kaggle.com/datasets/patelris/formula-1-complete-dataset-1950-2026/data)
-- **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- **Attribution:** Original dataset creator, as credited on the source page.
-- **Modifications:** The original CSV files are used as input data and processed for this project. Data transformations and cleaning are documented in the project source code.
-
-The dataset is redistributed in this repository in accordance with the license terms, subject to the rights held by the original publisher.
-
-## Problem Statement
-
-This project analyzes the historical dominance of Formula 1 constructors between 1958 and 2025. It compares official championship points, race victories and podium finishes across seasons and decades. Relative championship points shares are calculated to account for changes in Formula 1 scoring systems over time.
-
-## Research Question
-Which constructor have dominated the different eras of Formula One history, and how had this dominance evolved over time ? 
+**Temporal limitations:** qualifying data starts in 1994; official constructor standings start in 1958. The 2026 season is excluded because it is incomplete in the downloaded dataset.
 
 ## Architecture and Storage
 
-The project follows a Medallion Architecture:
+The project follows a Medallion Architecture on Onyxia S3:
 
-- **Bronze:** Original Kaggle CSV files stored in Onyxia S3.
-- **Silver:** Cleaned, typed and enriched datasets processed with PySpark and stored as Apache Iceberg tables.
-- **Gold:** Analytical tables and constructor rankings by decade, created with Trino.
-- **Catalog:** Polaris manages access to Iceberg tables.
-- **Validation:** DuckDB independently verifies analytical results against the original CSV files.
+- **Bronze:** eight original Kaggle CSV files, preserved without modification.
+- **Silver:** cleaned, typed and validated datasets produced with PySpark. The target model contains eight tables: `results`, `qualifying`, `races`, `drivers`, `driver_standings`, `constructors`, `constructor_standings` and `circuits`.
+- **Gold:** analytical datasets for seasonal performance, driver and constructor performance, qualifying versus race results, circuit analysis and reliability.
+- **Catalog and query engine:** Apache Iceberg, Polaris and Trino (planned).
+- **Independent validation:** DuckDB (planned).
 
 ### S3 locations
 
-- **Raw data:** `s3://[BUCKET]/formula1/bronze/`
-- **Processed data:** `s3://[BUCKET]/warehouse/`
+- **Bronze:** `s3://<ON YXIA_BUCKET>/formula1/bronze/`
+- **Silver:** `s3://<ONYXIA_BUCKET>/formula1/silver/`
+- **Gold:** `s3://<ONYXIA_BUCKET>/formula1/gold/`
+
+The first Silver implementation currently contains four Parquet tables covering 1958–2025. It is an intermediate version and will be extended to the complete eight-table model and the 1950–2025 analytical period. Bronze remains unchanged.
 
 ## Project Structure
 
 ```text
-bigdata_project/
+Bigdata_project_Formula_One/
 ├── README.md
 ├── evidence/
 ├── src/
 │   ├── spark/
 │   ├── trino/
-│   └── verification/
+│   ├── verification/
+│   └── upload_bronze.sh
 └── k8s/
 ```
 
@@ -77,15 +65,15 @@ bigdata_project/
 
 1. Download and extract the Kaggle dataset.
 2. Upload the eight original CSV files to the Bronze S3 prefix.
-3. Start the Onyxia `vscode-pyspark` environment.
-4. Execute the PySpark pipeline to clean, validate and transform the data.
-5. Write the Silver datasets as Apache Iceberg tables.
-6. Register and expose the Silver tables through Polaris.
-7. Execute the Trino SQL scripts to build the Gold analytical tables.
-8. Run the DuckDB validation queries against the original CSV files.
-9. Check the execution evidence in the `evidence/` directory.
+3. Start the Onyxia `vscode-pyspark` environment and configure access to S3.
+4. Run the PySpark audit and Bronze-to-Silver transformation scripts.
+5. Validate row counts, schemas, keys, missing values and Bronze/Silver differences.
+6. Register the Silver Iceberg tables in Polaris.
+7. Use Trino to build the Gold analytical tables and answer the research questions.
+8. Run independent validation with DuckDB.
+9. Consult the `evidence/` directory for execution screenshots and verification results.
 
-Refer to the scripts in `src/` for the detailed commands and processing logic.
+See the scripts in `src/` for the exact commands and implementation details.
 
 ## Technologies
 
