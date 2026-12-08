@@ -1,0 +1,317 @@
+launch with the command : spark-submit src/spark/02_bronze_to_silver.py
+
+
+onyxia@vscode-pyspark-777395-0:~/work/Bigdata_project_Formula_One$ spark-submit src/spark/02_bronze_to_silver.py
+WARNING: Using incubator modules: jdk.incubator.vector
+/opt/spark/python/lib/pyspark.zip/pyspark/testing/utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/08 09:01:09 INFO SparkContext: Running Spark version 4.3.0
+26/12/08 09:01:09 INFO SparkContext: OS info Linux, 7.0.0-29-generic, amd64
+26/12/08 09:01:09 INFO SparkContext: Java version 21.0.13.1+2-1-24.04.1-Ubuntu
+26/12/08 09:01:09 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/08 09:01:10 INFO ResourceUtils: ==============================================================
+26/12/08 09:01:10 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/08 09:01:10 INFO ResourceUtils: ==============================================================
+26/12/08 09:01:10 INFO SparkContext: Submitted application: Formula1-Bronze-to-Silver
+26/12/08 09:01:10 INFO SecurityManager: Changing view acls to: onyxia
+26/12/08 09:01:10 INFO SecurityManager: Changing modify acls to: onyxia
+26/12/08 09:01:10 INFO SecurityManager: Changing view acls groups to: onyxia
+26/12/08 09:01:10 INFO SecurityManager: Changing modify acls groups to: onyxia
+26/12/08 09:01:10 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: onyxia groups with view permissions: EMPTY; users with modify permissions: onyxia; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/08 09:01:10 INFO Utils: Successfully started service 'sparkDriver' on port 33659.
+26/12/08 09:01:10 INFO SparkEnv: Registering MapOutputTracker
+26/12/08 09:01:10 INFO SparkEnv: Registering BlockManagerMaster
+26/12/08 09:01:10 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/08 09:01:10 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/08 09:01:10 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/08 09:01:10 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-fe4e575d-5829-4e14-afa5-409f1f8845cd
+26/12/08 09:01:10 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/08 09:01:11 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/08 09:01:11 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/08 09:01:11 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/08 09:01:11 INFO ResourceProfile: Limiting resource is cpu
+26/12/08 09:01:11 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/08 09:01:11 INFO SecurityManager: Changing view acls to: onyxia
+26/12/08 09:01:11 INFO SecurityManager: Changing modify acls to: onyxia
+26/12/08 09:01:11 INFO SecurityManager: Changing view acls groups to: onyxia
+26/12/08 09:01:11 INFO SecurityManager: Changing modify acls groups to: onyxia
+26/12/08 09:01:11 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: onyxia groups with view permissions: EMPTY; users with modify permissions: onyxia; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/08 09:01:11 INFO StreamingShuffleManager: Using StreamingShuffleManager
+26/12/08 09:01:11 INFO Executor: Starting executor ID driver on host vscode-pyspark-777395-0.vscode-pyspark-777395.user-n-remondelli-ece.svc.cluster.local
+26/12/08 09:01:11 INFO Executor: Running Spark version 4.3.0
+26/12/08 09:01:11 INFO Executor: OS info Linux, 7.0.0-29-generic, amd64
+26/12/08 09:01:11 INFO Executor: Java version 21.0.13.1+2-1-24.04.1-Ubuntu
+26/12/08 09:01:11 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/08 09:01:11 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@36bdd15d for default.
+26/12/08 09:01:11 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 44883.
+26/12/08 09:01:12 INFO NettyBlockTransferService: Server created on vscode-pyspark-777395-0.vscode-pyspark-777395.user-n-remondelli-ece.svc.cluster.local:44883
+26/12/08 09:01:12 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/08 09:01:12 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, vscode-pyspark-777395-0.vscode-pyspark-777395.user-n-remondelli-ece.svc.cluster.local, 44883, None)
+26/12/08 09:01:12 INFO BlockManagerMasterEndpoint: Registering block manager vscode-pyspark-777395-0.vscode-pyspark-777395.user-n-remondelli-ece.svc.cluster.local:44883 with 434.4 MiB RAM, BlockManagerId(driver, vscode-pyspark-777395-0.vscode-pyspark-777395.user-n-remondelli-ece.svc.cluster.local, 44883, None)
+26/12/08 09:01:12 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, vscode-pyspark-777395-0.vscode-pyspark-777395.user-n-remondelli-ece.svc.cluster.local, 44883, None)
+26/12/08 09:01:12 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, vscode-pyspark-777395-0.vscode-pyspark-777395.user-n-remondelli-ece.svc.cluster.local, 44883, None)
+========================================================================================
+FORMULA 1 - BRONZE TO SILVER TRANSFORMATION
+========================================================================================
+Bronze source: s3a://user-n-remondelli-ece/formula1/bronze
+Silver destination: s3a://user-n-remondelli-ece/formula1/silver
+Tables to process: 8
+Missing-value cleanup: empty strings and '\N' are converted to NULL
+Output format: Parquet
+
+--- READING AND TRANSFORMING BRONZE TABLES ---
+
+Processing table: circuits
+Source file: f1_circuits.csv
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Rows in Bronze: 78
+Rows after cleaning and filtering: 78
+Rows excluded by season filters: 0
+Number of columns: 7
+Season filter: none
+
+Processing table: constructors
+Source file: f1_constructors.csv
+Rows in Bronze: 214
+Rows after cleaning and filtering: 214
+Rows excluded by season filters: 0
+Number of columns: 4
+Season filter: none
+
+Processing table: constructor_standings
+Source file: f1_constructor_standings.csv
+Rows in Bronze: 924
+Rows after cleaning and filtering: 913
+Rows excluded by season filters: 11
+Number of columns: 6
+Season filter: 1958-2025
+
+Processing table: driver_standings
+Source file: f1_driver_standings.csv
+Rows in Bronze: 3,128
+Rows after cleaning and filtering: 3,106
+Rows excluded by season filters: 22
+Number of columns: 6
+Season filter: 1950-2025
+
+Processing table: drivers
+Source file: f1_drivers.csv
+Rows in Bronze: 879
+Rows after cleaning and filtering: 879
+Rows excluded by season filters: 0
+Number of columns: 8
+Season filter: none
+
+Processing table: qualifying
+Source file: f1_qualifying.csv
+Rows in Bronze: 11,036
+Rows after cleaning and filtering: 10,973
+Rows excluded by season filters: 63
+Number of columns: 8
+Season filter: 1994-2025
+
+Processing table: races
+Source file: f1_races.csv
+Rows in Bronze: 1,171
+Rows after cleaning and filtering: 1,149
+Rows excluded by season filters: 22
+Number of columns: 7
+Season filter: 1950-2025
+
+Processing table: results
+Source file: f1_results.csv
+Rows in Bronze: 25,939
+Rows after cleaning and filtering: 25,873
+Rows excluded by season filters: 66
+Number of columns: 15
+Season filter: 1950-2025
+========================================================================================
+SILVER TABLE SCHEMAS
+========================================================================================
+
+Table: circuits
+root
+ |-- circuit_id: string (nullable = true)
+ |-- circuit_name: string (nullable = true)
+ |-- locality: string (nullable = true)
+ |-- country: string (nullable = true)
+ |-- lat: double (nullable = true)
+ |-- lng: double (nullable = true)
+ |-- url: string (nullable = true)
+
+
+Table: constructors
+root
+ |-- constructor_id: string (nullable = true)
+ |-- name: string (nullable = true)
+ |-- nationality: string (nullable = true)
+ |-- url: string (nullable = true)
+
+
+Table: constructor_standings
+root
+ |-- season: integer (nullable = true)
+ |-- position: integer (nullable = true)
+ |-- points: double (nullable = true)
+ |-- wins: integer (nullable = true)
+ |-- constructor_id: string (nullable = true)
+ |-- constructor: string (nullable = true)
+
+
+Table: driver_standings
+root
+ |-- season: integer (nullable = true)
+ |-- position: integer (nullable = true)
+ |-- points: double (nullable = true)
+ |-- wins: integer (nullable = true)
+ |-- driver_id: string (nullable = true)
+ |-- constructor: string (nullable = true)
+
+
+Table: drivers
+root
+ |-- driver_id: string (nullable = true)
+ |-- given_name: string (nullable = true)
+ |-- family_name: string (nullable = true)
+ |-- dob: date (nullable = true)
+ |-- nationality: string (nullable = true)
+ |-- number: integer (nullable = true)
+ |-- code: string (nullable = true)
+ |-- url: string (nullable = true)
+
+
+Table: qualifying
+root
+ |-- season: integer (nullable = true)
+ |-- round: integer (nullable = true)
+ |-- driver_id: string (nullable = true)
+ |-- constructor_id: string (nullable = true)
+ |-- position: integer (nullable = true)
+ |-- q1: string (nullable = true)
+ |-- q2: string (nullable = true)
+ |-- q3: string (nullable = true)
+
+
+Table: races
+root
+ |-- season: integer (nullable = true)
+ |-- round: integer (nullable = true)
+ |-- race_name: string (nullable = true)
+ |-- circuit_id: string (nullable = true)
+ |-- date: date (nullable = true)
+ |-- time: timestamp (nullable = true)
+ |-- url: string (nullable = true)
+
+
+Table: results
+root
+ |-- season: integer (nullable = true)
+ |-- round: integer (nullable = true)
+ |-- race_name: string (nullable = true)
+ |-- driver_id: string (nullable = true)
+ |-- driver_name: string (nullable = true)
+ |-- constructor_id: string (nullable = true)
+ |-- constructor: string (nullable = true)
+ |-- grid: integer (nullable = true)
+ |-- position: integer (nullable = true)
+ |-- points: double (nullable = true)
+ |-- laps: integer (nullable = true)
+ |-- status: string (nullable = true)
+ |-- time: string (nullable = true)
+ |-- fastest_lap: string (nullable = true)
+ |-- fastest_lap_rank: integer (nullable = true)
+
+========================================================================================
+DATA QUALITY VALIDATION
+========================================================================================
+
+--- PRIMARY-KEY DUPLICATE CHECKS ---
+circuits                   | Keys: circuit_id                       | Duplicate groups:        0 | PASS
+constructors               | Keys: constructor_id                   | Duplicate groups:        0 | PASS
+drivers                    | Keys: driver_id                        | Duplicate groups:        0 | PASS
+races                      | Keys: season, round                    | Duplicate groups:        0 | PASS
+constructor_standings      | Keys: season, constructor_id           | Duplicate groups:        0 | PASS
+driver_standings           | Keys: season, driver_id                | Duplicate groups:        0 | PASS
+Primary-key checks: ALL PASSED
+
+--- FOREIGN-KEY CONSISTENCY CHECKS ---
+Results -> races           | Unmatched rows:        0 | PASS
+Qualifying -> races        | Unmatched rows:        0 | PASS
+Races -> circuits          | Unmatched rows:        0 | PASS
+Results -> constructors    | Unmatched rows:        0 | PASS
+Results -> drivers         | Unmatched rows:        0 | PASS
+Foreign-key checks: ALL PASSED
+========================================================================================
+WRITING SILVER TABLES
+========================================================================================
+
+Table: circuits
+Rows written: 78
+Output format: Parquet
+Destination: s3a://user-n-remondelli-ece/formula1/silver/circuits
+Write status: COMPLETED
+
+Table: constructors
+Rows written: 214
+Output format: Parquet
+Destination: s3a://user-n-remondelli-ece/formula1/silver/constructors
+Write status: COMPLETED
+
+Table: constructor_standings
+Rows written: 913
+Output format: Parquet
+Destination: s3a://user-n-remondelli-ece/formula1/silver/constructor_standings
+Write status: COMPLETED
+
+Table: driver_standings
+Rows written: 3,106
+Output format: Parquet
+Destination: s3a://user-n-remondelli-ece/formula1/silver/driver_standings
+Write status: COMPLETED
+
+Table: drivers
+Rows written: 879
+Output format: Parquet
+Destination: s3a://user-n-remondelli-ece/formula1/silver/drivers
+Write status: COMPLETED
+
+Table: qualifying
+Rows written: 10,973
+Output format: Parquet
+Destination: s3a://user-n-remondelli-ece/formula1/silver/qualifying
+Write status: COMPLETED
+
+Table: races
+Rows written: 1,149
+Output format: Parquet
+Destination: s3a://user-n-remondelli-ece/formula1/silver/races
+Write status: COMPLETED
+
+Table: results
+Rows written: 25,873
+Output format: Parquet
+Destination: s3a://user-n-remondelli-ece/formula1/silver/results
+Write status: COMPLETED
+========================================================================================
+TRANSFORMATION SUMMARY
+========================================================================================
+TABLE                      |    BRONZE ROWS |    SILVER ROWS |     EXCLUDED
+----------------------------------------------------------------------------
+circuits                   |             78 |             78 |            0
+constructors               |            214 |            214 |            0
+constructor_standings      |            924 |            913 |           11
+driver_standings           |          3,128 |          3,106 |           22
+drivers                    |            879 |            879 |            0
+qualifying                 |         11,036 |         10,973 |           63
+races                      |          1,171 |          1,149 |           22
+results                    |         25,939 |         25,873 |           66
+----------------------------------------------------------------------------
+TOTAL                      |         43,369 |         43,185 |          184
+========================================================================================
+BRONZE TO SILVER TRANSFORMATION COMPLETED
+Tables written: 8 / 8
+Total Silver rows: 43,185
+========================================================================================
+onyxia@vscode-pyspark-777395-0:~/work/Bigdata_project_Formula_One$ 
