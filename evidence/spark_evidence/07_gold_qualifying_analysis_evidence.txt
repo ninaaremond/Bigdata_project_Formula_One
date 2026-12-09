@@ -1,0 +1,193 @@
+onyxia@vscode-pyspark-305986-0:~/work/Bigdata_project_Formula_One$ spark-submit src/spark/07_gold_qualifying_analysis.py 
+WARNING: Using incubator modules: jdk.incubator.vector
+/opt/spark/python/lib/pyspark.zip/pyspark/testing/utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/09 12:31:08 INFO SparkContext: Running Spark version 4.3.0
+26/12/09 12:31:08 INFO SparkContext: OS info Linux, 7.0.0-29-generic, amd64
+26/12/09 12:31:08 INFO SparkContext: Java version 21.0.13.1+2-1-24.04.1-Ubuntu
+26/12/09 12:31:08 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/09 12:31:08 INFO ResourceUtils: ==============================================================
+26/12/09 12:31:08 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/09 12:31:08 INFO ResourceUtils: ==============================================================
+26/12/09 12:31:08 INFO SparkContext: Submitted application: Formula1-Gold-Qualifying-Analysis
+26/12/09 12:31:08 INFO SecurityManager: Changing view acls to: onyxia
+26/12/09 12:31:08 INFO SecurityManager: Changing modify acls to: onyxia
+26/12/09 12:31:08 INFO SecurityManager: Changing view acls groups to: onyxia
+26/12/09 12:31:08 INFO SecurityManager: Changing modify acls groups to: onyxia
+26/12/09 12:31:08 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: onyxia groups with view permissions: EMPTY; users with modify permissions: onyxia; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/09 12:31:09 INFO Utils: Successfully started service 'sparkDriver' on port 46795.
+26/12/09 12:31:09 INFO SparkEnv: Registering MapOutputTracker
+26/12/09 12:31:09 INFO SparkEnv: Registering BlockManagerMaster
+26/12/09 12:31:09 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/09 12:31:09 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/09 12:31:09 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/09 12:31:09 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-a840cf6d-047c-4d00-b0f1-af08d3565a7e
+26/12/09 12:31:09 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/09 12:31:09 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/09 12:31:10 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/09 12:31:10 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/09 12:31:10 INFO ResourceProfile: Limiting resource is cpu
+26/12/09 12:31:10 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/09 12:31:10 INFO SecurityManager: Changing view acls to: onyxia
+26/12/09 12:31:10 INFO SecurityManager: Changing modify acls to: onyxia
+26/12/09 12:31:10 INFO SecurityManager: Changing view acls groups to: onyxia
+26/12/09 12:31:10 INFO SecurityManager: Changing modify acls groups to: onyxia
+26/12/09 12:31:10 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: onyxia groups with view permissions: EMPTY; users with modify permissions: onyxia; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/09 12:31:10 INFO StreamingShuffleManager: Using StreamingShuffleManager
+26/12/09 12:31:10 INFO Executor: Starting executor ID driver on host vscode-pyspark-305986-0.vscode-pyspark-305986.user-n-remondelli-ece.svc.cluster.local
+26/12/09 12:31:10 INFO Executor: Running Spark version 4.3.0
+26/12/09 12:31:10 INFO Executor: OS info Linux, 7.0.0-29-generic, amd64
+26/12/09 12:31:10 INFO Executor: Java version 21.0.13.1+2-1-24.04.1-Ubuntu
+26/12/09 12:31:10 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/09 12:31:10 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@f252d8b for default.
+26/12/09 12:31:10 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 41451.
+26/12/09 12:31:10 INFO NettyBlockTransferService: Server created on vscode-pyspark-305986-0.vscode-pyspark-305986.user-n-remondelli-ece.svc.cluster.local:41451
+26/12/09 12:31:10 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/09 12:31:10 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, vscode-pyspark-305986-0.vscode-pyspark-305986.user-n-remondelli-ece.svc.cluster.local, 41451, None)
+26/12/09 12:31:10 INFO BlockManagerMasterEndpoint: Registering block manager vscode-pyspark-305986-0.vscode-pyspark-305986.user-n-remondelli-ece.svc.cluster.local:41451 with 434.4 MiB RAM, BlockManagerId(driver, vscode-pyspark-305986-0.vscode-pyspark-305986.user-n-remondelli-ece.svc.cluster.local, 41451, None)
+26/12/09 12:31:10 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, vscode-pyspark-305986-0.vscode-pyspark-305986.user-n-remondelli-ece.svc.cluster.local, 41451, None)
+26/12/09 12:31:10 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, vscode-pyspark-305986-0.vscode-pyspark-305986.user-n-remondelli-ece.svc.cluster.local, 41451, None)
+========================================================================================
+FORMULA 1 - GOLD TABLE 4: QUALIFYING ANALYSIS
+========================================================================================
+Silver source: s3a://user-n-remondelli-ece/formula1/silver
+Gold destination: s3a://user-n-remondelli-ece/formula1/gold/qualifying_analysis
+Analysis period: 1994-2025
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+
+--- SCHEMA ---
+root
+ |-- season: integer (nullable = true)
+ |-- decade: integer (nullable = true)
+ |-- round: integer (nullable = true)
+ |-- race_name: string (nullable = true)
+ |-- driver_id: string (nullable = true)
+ |-- driver_name: string (nullable = true)
+ |-- constructor_id: string (nullable = true)
+ |-- constructor_name: string (nullable = true)
+ |-- qualifying_position: integer (nullable = true)
+ |-- starting_grid_position: integer (nullable = true)
+ |-- race_position: integer (nullable = true)
+ |-- position_change: integer (nullable = true)
+ |-- positions_gained: integer (nullable = true)
+ |-- positions_lost: integer (nullable = true)
+ |-- pole_position_to_win: integer (nullable = false)
+ |-- finished_top_10: integer (nullable = false)
+ |-- race_points: double (nullable = true)
+ |-- race_status: string (nullable = true)
+ |-- q1: string (nullable = true)
+ |-- q2: string (nullable = true)
+ |-- q3: string (nullable = true)
+
+
+--- QUALIFYING VS RACE RESULTS (SAMPLE) ---
++------+------+-----+--------------------+------------------+---------------------+--------------+----------------+-------------------+----------------------+-------------+---------------+----------------+--------------+--------------------+---------------+-----------+------------+--------+----+----+
+|season|decade|round|race_name           |driver_id         |driver_name          |constructor_id|constructor_name|qualifying_position|starting_grid_position|race_position|position_change|positions_gained|positions_lost|pole_position_to_win|finished_top_10|race_points|race_status |q1      |q2  |q3  |
++------+------+-----+--------------------+------------------+---------------------+--------------+----------------+-------------------+----------------------+-------------+---------------+----------------+--------------+--------------------+---------------+-----------+------------+--------+----+----+
+|1994  |1990  |1    |Brazilian Grand Prix|senna             |Ayrton Senna         |williams      |Williams        |1                  |1                     |13           |-12            |0               |12            |0                   |0              |0.0        |Spun off    |1:15.962|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|michael_schumacher|Michael Schumacher   |benetton      |Benetton        |2                  |2                     |1            |1              |1               |0             |0                   |1              |10.0       |Finished    |1:16.290|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|alesi             |Jean Alesi           |ferrari       |Ferrari         |3                  |3                     |3            |0              |0               |0             |0                   |1              |4.0        |+1 Lap      |1:17.385|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|damon_hill        |Damon Hill           |williams      |Williams        |4                  |4                     |2            |2              |2               |0             |0                   |1              |6.0        |+1 Lap      |1:17.554|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|frentzen          |Heinz-Harald Frentzen|sauber        |Sauber          |5                  |5                     |20           |-15            |0               |15            |0                   |0              |0.0        |Spun off    |1:17.806|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|morbidelli        |Gianni Morbidelli    |footwork      |Footwork        |6                  |6                     |23           |-17            |0               |17            |0                   |0              |0.0        |Gearbox     |1:17.866|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|wendlinger        |Karl Wendlinger      |sauber        |Sauber          |7                  |7                     |6            |1              |1               |0             |0                   |1              |1.0        |+2 Laps     |1:17.927|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|hakkinen          |Mika Häkkinen        |mclaren       |McLaren         |8                  |8                     |21           |-13            |0               |13            |0                   |0              |0.0        |Engine      |1:18.122|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|verstappen        |Jos Verstappen       |benetton      |Benetton        |9                  |9                     |16           |-7             |0               |7             |0                   |0              |0.0        |Collision   |1:18.183|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|katayama          |Ukyo Katayama        |tyrrell       |Tyrrell         |10                 |10                    |5            |5              |5               |0             |0                   |1              |2.0        |+2 Laps     |1:18.194|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|fittipaldi        |Christian Fittipaldi |footwork      |Footwork        |11                 |11                    |19           |-8             |0               |8             |0                   |0              |0.0        |Gearbox     |1:18.204|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|blundell          |Mark Blundell        |tyrrell       |Tyrrell         |12                 |12                    |18           |-6             |0               |6             |0                   |0              |0.0        |Spun off    |1:18.246|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|comas             |Érik Comas           |larrousse     |Larrousse       |13                 |13                    |9            |4              |4               |0             |0                   |1              |0.0        |+3 Laps     |1:18.321|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|barrichello       |Rubens Barrichello   |jordan        |Jordan          |14                 |14                    |4            |10             |10              |0             |0                   |1              |3.0        |+1 Lap      |1:18.414|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|martini           |Pierluigi Martini    |minardi       |Minardi         |15                 |15                    |8            |7              |7               |0             |0                   |1              |0.0        |+2 Laps     |1:18.659|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|irvine            |Eddie Irvine         |jordan        |Jordan          |16                 |16                    |15           |1              |1               |0             |0                   |0              |0.0        |Collision   |1:18.751|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|berger            |Gerhard Berger       |ferrari       |Ferrari         |17                 |17                    |24           |-7             |0               |7             |0                   |0              |0.0        |Engine      |1:18.855|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|brundle           |Martin Brundle       |mclaren       |McLaren         |18                 |18                    |14           |4              |4               |0             |0                   |0              |0.0        |Collision   |1:18.864|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|panis             |Olivier Panis        |ligier        |Ligier          |19                 |19                    |11           |8              |8               |0             |0                   |0              |0.0        |+3 Laps     |1:19.304|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|bernard           |Éric Bernard         |ligier        |Ligier          |20                 |20                    |17           |3              |3               |0             |0                   |0              |0.0        |Collision   |1:19.398|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|herbert           |Johnny Herbert       |team_lotus    |Team Lotus      |21                 |21                    |7            |14             |14              |0             |0                   |1              |0.0        |+2 Laps     |1:19.483|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|alboreto          |Michele Alboreto     |minardi       |Minardi         |22                 |22                    |22           |0              |0               |0             |0                   |0              |0.0        |Engine      |1:19.517|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|beretta           |Olivier Beretta      |larrousse     |Larrousse       |23                 |23                    |25           |-2             |0               |2             |0                   |0              |0.0        |Accident    |1:19.524|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|lamy              |Pedro Lamy           |team_lotus    |Team Lotus      |24                 |24                    |10           |14             |14              |0             |0                   |1              |0.0        |+3 Laps     |1:19.975|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|gachot            |Bertrand Gachot      |pacific       |Pacific         |25                 |25                    |26           |-1             |0               |1             |0                   |0              |0.0        |Accident    |1:20.729|NULL|NULL|
+|1994  |1990  |1    |Brazilian Grand Prix|brabham           |David Brabham        |simtek        |Simtek          |26                 |26                    |12           |14             |14              |0             |0                   |0              |0.0        |+4 Laps     |1:21.186|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |senna             |Ayrton Senna         |williams      |Williams        |1                  |1                     |24           |-23            |0               |23            |0                   |0              |0.0        |Collision   |1:10.218|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |michael_schumacher|Michael Schumacher   |benetton      |Benetton        |2                  |2                     |1            |1              |1               |0             |0                   |1              |10.0       |Finished    |1:10.440|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |damon_hill        |Damon Hill           |williams      |Williams        |3                  |3                     |18           |-15            |0               |15            |0                   |0              |0.0        |Transmission|1:10.771|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |hakkinen          |Mika Häkkinen        |mclaren       |McLaren         |4                  |4                     |21           |-17            |0               |17            |0                   |0              |0.0        |Gearbox     |1:11.683|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |berger            |Gerhard Berger       |ferrari       |Ferrari         |5                  |5                     |2            |3              |3               |0             |0                   |1              |6.0        |Finished    |1:11.744|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |brundle           |Martin Brundle       |mclaren       |McLaren         |6                  |6                     |15           |-9             |0               |9             |0                   |0              |0.0        |Overheating |1:12.351|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |larini            |Nicola Larini        |ferrari       |Ferrari         |7                  |7                     |25           |-18            |0               |18            |0                   |0              |0.0        |Collision   |1:12.372|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |barrichello       |Rubens Barrichello   |jordan        |Jordan          |8                  |8                     |3            |5              |5               |0             |0                   |1              |4.0        |+1 Lap      |1:12.409|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |fittipaldi        |Christian Fittipaldi |footwork      |Footwork        |9                  |9                     |4            |5              |5               |0             |0                   |1              |3.0        |+1 Lap      |1:12.444|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |verstappen        |Jos Verstappen       |benetton      |Benetton        |10                 |10                    |17           |-7             |0               |7             |0                   |0              |0.0        |Spun off    |1:12.554|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |frentzen          |Heinz-Harald Frentzen|sauber        |Sauber          |11                 |11                    |5            |6              |6               |0             |0                   |1              |2.0        |+1 Lap      |1:12.686|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |blundell          |Mark Blundell        |tyrrell       |Tyrrell         |12                 |12                    |26           |-14            |0               |14            |0                   |0              |0.0        |Collision   |1:12.751|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |morbidelli        |Gianni Morbidelli    |footwork      |Footwork        |13                 |13                    |12           |1              |1               |0             |0                   |0              |0.0        |Engine      |1:12.866|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |katayama          |Ukyo Katayama        |tyrrell       |Tyrrell         |14                 |14                    |20           |-6             |0               |6             |0                   |0              |0.0        |Engine      |1:13.013|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |alboreto          |Michele Alboreto     |minardi       |Minardi         |15                 |15                    |14           |1              |1               |0             |0                   |0              |0.0        |Collision   |1:13.016|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |comas             |Érik Comas           |larrousse     |Larrousse       |16                 |16                    |6            |10             |10              |0             |0                   |1              |1.0        |+3 Laps     |1:13.111|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |martini           |Pierluigi Martini    |minardi       |Minardi         |17                 |17                    |16           |1              |1               |0             |0                   |0              |0.0        |Spun off    |1:13.529|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |bernard           |Éric Bernard         |ligier        |Ligier          |18                 |18                    |10           |8              |8               |0             |0                   |1              |0.0        |+5 Laps     |1:13.613|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |wendlinger        |Karl Wendlinger      |sauber        |Sauber          |19                 |19                    |13           |6              |6               |0             |0                   |0              |0.0        |Collision   |1:13.855|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |suzuki            |Aguri Suzuki         |jordan        |Jordan          |20                 |20                    |19           |1              |1               |0             |0                   |0              |0.0        |Steering    |1:13.932|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |beretta           |Olivier Beretta      |larrousse     |Larrousse       |21                 |21                    |22           |-1             |0               |1             |0                   |0              |0.0        |Electrical  |1:14.101|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |panis             |Olivier Panis        |ligier        |Ligier          |22                 |22                    |9            |13             |13              |0             |0                   |1              |0.0        |+5 Laps     |1:14.106|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |herbert           |Johnny Herbert       |team_lotus    |Team Lotus      |23                 |23                    |7            |16             |16              |0             |0                   |1              |0.0        |+3 Laps     |1:14.424|NULL|NULL|
+|1994  |1990  |2    |Pacific Grand Prix  |lamy              |Pedro Lamy           |team_lotus    |Team Lotus      |24                 |24                    |8            |16             |16              |0             |0                   |1              |0.0        |+4 Laps     |1:14.657|NULL|NULL|
++------+------+-----+--------------------+------------------+---------------------+--------------+----------------+-------------------+----------------------+-------------+---------------+----------------+--------------+--------------------+---------------+-----------+------------+--------+----+----+
+only showing top 50 rows
+
+--- POLE POSITION CONVERSION BY SEASON ---
++------+--------------+-----------------+------------------------+
+|season|pole_positions|pole_to_race_wins|pole_conversion_rate_pct|
++------+--------------+-----------------+------------------------+
+|1994  |15            |6                |40.0                    |
+|1995  |17            |5                |29.41                   |
+|1996  |7             |2                |28.57                   |
+|1997  |10            |7                |70.0                    |
+|1998  |7             |3                |42.86                   |
+|1999  |3             |1                |33.33                   |
+|2000  |4             |1                |25.0                    |
+|2001  |1             |0                |0.0                     |
+|2002  |2             |1                |50.0                    |
+|2003  |16            |9                |56.25                   |
+|2004  |18            |11               |61.11                   |
+|2005  |19            |8                |42.11                   |
+|2006  |18            |10               |55.56                   |
+|2007  |17            |10               |58.82                   |
+|2008  |18            |8                |44.44                   |
+|2009  |17            |9                |52.94                   |
+|2010  |19            |8                |42.11                   |
+|2011  |19            |9                |47.37                   |
+|2012  |20            |8                |40.0                    |
+|2013  |19            |10               |52.63                   |
+|2014  |19            |9                |47.37                   |
+|2015  |19            |12               |63.16                   |
+|2016  |21            |13               |61.9                    |
+|2017  |20            |11               |55.0                    |
+|2018  |21            |10               |47.62                   |
+|2019  |21            |8                |38.1                    |
+|2020  |17            |10               |58.82                   |
+|2021  |22            |12               |54.55                   |
+|2022  |22            |10               |45.45                   |
+|2023  |22            |15               |68.18                   |
+|2024  |24            |12               |50.0                    |
+|2025  |24            |16               |66.67                   |
++------+--------------+-----------------+------------------------+
+
+
+--- QUALITY CHECKS ---
+Gold rows = qualifying entries           | expected:   10,973 | actual:   10,973 | PASS
+Duplicated season-round-driver keys      | expected:        0 | actual:        0 | PASS
+Qualifying entries matched to a race result: 10,966
+Qualifying entries without a race result: 7
+Unmatched qualifying entries             | expected:        0 | actual:        7 | CHECK
+
+--- WRITING GOLD TABLE ---
+Destination: s3a://user-n-remondelli-ece/formula1/gold/qualifying_analysis
+Rows written (re-read from S3): 10,973
+========================================================================================
+GOLD TABLE qualifying_analysis COMPLETED
+========================================================================================
