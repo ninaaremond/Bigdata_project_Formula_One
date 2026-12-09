@@ -1,0 +1,145 @@
+onyxia@vscode-pyspark-305986-0:~/work/Bigdata_project_Formula_One$ spark-submit src/spark/05_gold_driver_performance.py
+WARNING: Using incubator modules: jdk.incubator.vector
+/opt/spark/python/lib/pyspark.zip/pyspark/testing/utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/09 10:40:02 INFO SparkContext: Running Spark version 4.3.0
+26/12/09 10:40:02 INFO SparkContext: OS info Linux, 7.0.0-29-generic, amd64
+26/12/09 10:40:02 INFO SparkContext: Java version 21.0.13.1+2-1-24.04.1-Ubuntu
+26/12/09 10:40:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/09 10:40:03 INFO ResourceUtils: ==============================================================
+26/12/09 10:40:03 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/09 10:40:03 INFO ResourceUtils: ==============================================================
+26/12/09 10:40:03 INFO SparkContext: Submitted application: Formula1-Gold-Driver-Performance
+26/12/09 10:40:03 INFO SecurityManager: Changing view acls to: onyxia
+26/12/09 10:40:03 INFO SecurityManager: Changing modify acls to: onyxia
+26/12/09 10:40:03 INFO SecurityManager: Changing view acls groups to: onyxia
+26/12/09 10:40:03 INFO SecurityManager: Changing modify acls groups to: onyxia
+26/12/09 10:40:03 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: onyxia groups with view permissions: EMPTY; users with modify permissions: onyxia; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/09 10:40:04 INFO Utils: Successfully started service 'sparkDriver' on port 33911.
+26/12/09 10:40:04 INFO SparkEnv: Registering MapOutputTracker
+26/12/09 10:40:04 INFO SparkEnv: Registering BlockManagerMaster
+26/12/09 10:40:04 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/09 10:40:04 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/09 10:40:04 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/09 10:40:04 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-0fc49d84-6164-46cf-b446-7bfa7542a840
+26/12/09 10:40:04 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/09 10:40:05 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/09 10:40:05 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/09 10:40:05 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/09 10:40:05 INFO ResourceProfile: Limiting resource is cpu
+26/12/09 10:40:05 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/09 10:40:05 INFO SecurityManager: Changing view acls to: onyxia
+26/12/09 10:40:05 INFO SecurityManager: Changing modify acls to: onyxia
+26/12/09 10:40:05 INFO SecurityManager: Changing view acls groups to: onyxia
+26/12/09 10:40:05 INFO SecurityManager: Changing modify acls groups to: onyxia
+26/12/09 10:40:05 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: onyxia groups with view permissions: EMPTY; users with modify permissions: onyxia; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/09 10:40:05 INFO StreamingShuffleManager: Using StreamingShuffleManager
+26/12/09 10:40:05 INFO Executor: Starting executor ID driver on host vscode-pyspark-305986-0.vscode-pyspark-305986.user-n-remondelli-ece.svc.cluster.local
+26/12/09 10:40:05 INFO Executor: Running Spark version 4.3.0
+26/12/09 10:40:05 INFO Executor: OS info Linux, 7.0.0-29-generic, amd64
+26/12/09 10:40:05 INFO Executor: Java version 21.0.13.1+2-1-24.04.1-Ubuntu
+26/12/09 10:40:05 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/09 10:40:05 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@cdeddc5 for default.
+26/12/09 10:40:05 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 40661.
+26/12/09 10:40:05 INFO NettyBlockTransferService: Server created on vscode-pyspark-305986-0.vscode-pyspark-305986.user-n-remondelli-ece.svc.cluster.local:40661
+26/12/09 10:40:05 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/09 10:40:05 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, vscode-pyspark-305986-0.vscode-pyspark-305986.user-n-remondelli-ece.svc.cluster.local, 40661, None)
+26/12/09 10:40:05 INFO BlockManagerMasterEndpoint: Registering block manager vscode-pyspark-305986-0.vscode-pyspark-305986.user-n-remondelli-ece.svc.cluster.local:40661 with 434.4 MiB RAM, BlockManagerId(driver, vscode-pyspark-305986-0.vscode-pyspark-305986.user-n-remondelli-ece.svc.cluster.local, 40661, None)
+26/12/09 10:40:05 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, vscode-pyspark-305986-0.vscode-pyspark-305986.user-n-remondelli-ece.svc.cluster.local, 40661, None)
+26/12/09 10:40:05 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, vscode-pyspark-305986-0.vscode-pyspark-305986.user-n-remondelli-ece.svc.cluster.local, 40661, None)
+========================================================================================
+FORMULA 1 - GOLD TABLE 2: DRIVER PERFORMANCE
+========================================================================================
+Silver source: s3a://user-n-remondelli-ece/formula1/silver
+Gold destination: s3a://user-n-remondelli-ece/formula1/gold/driver_performance
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+
+--- SCHEMA ---
+root
+ |-- season: integer (nullable = true)
+ |-- decade: integer (nullable = true)
+ |-- driver_id: string (nullable = true)
+ |-- driver_name: string (nullable = true)
+ |-- driver_nationality: string (nullable = true)
+ |-- races_entered: long (nullable = false)
+ |-- race_wins: long (nullable = false)
+ |-- podiums: long (nullable = false)
+ |-- race_points: double (nullable = true)
+ |-- average_finish_position: double (nullable = true)
+ |-- championship_position: integer (nullable = true)
+ |-- championship_points: double (nullable = false)
+ |-- is_driver_champion: integer (nullable = false)
+
+
+--- DRIVER PERFORMANCE (SAMPLE) ---
++------+------+--------------+---------------------+------------------+-------------+---------+-------+-----------+-----------------------+---------------------+-------------------+------------------+
+|season|decade|driver_id     |driver_name          |driver_nationality|races_entered|race_wins|podiums|race_points|average_finish_position|championship_position|championship_points|is_driver_champion|
++------+------+--------------+---------------------+------------------+-------------+---------+-------+-----------+-----------------------+---------------------+-------------------+------------------+
+|1950  |1950  |pian          |Alfredo Pián         |Argentine         |1            |0        |0      |0.0        |21.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |levrett       |Bayliss Levrett      |American          |1            |0        |0      |0.0        |27.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |cantrell      |Bill Cantrell        |American          |1            |0        |0      |0.0        |27.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |schindler     |Bill Schindler       |American          |1            |0        |0      |0.0        |26.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |gerard        |Bob Gerard           |British           |2            |0        |0      |0.0        |6.0                    |NULL                 |0.0                |0                 |
+|1950  |1950  |shawe_taylor  |Brian Shawe Taylor   |British           |1            |0        |0      |0.0        |10.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |pozzi         |Charles Pozzi        |French            |1            |0        |0      |0.0        |6.0                    |NULL                 |0.0                |0                 |
+|1950  |1950  |biondetti     |Clemente Biondetti   |Italian           |1            |0        |0      |0.0        |18.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |sanesi        |Consalvo Sanesi      |Italian           |1            |0        |0      |0.0        |23.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |harrison      |Cuth Harrison        |British           |3            |0        |0      |0.0        |11.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |hampshire     |David Hampshire      |British           |2            |0        |0      |0.0        |12.5                   |NULL                 |0.0                |0                 |
+|1950  |1950  |murray        |David Murray         |British           |2            |0        |0      |0.0        |11.5                   |NULL                 |0.0                |0                 |
+|1950  |1950  |dick_rathmann |Dick Rathmann        |American          |1            |0        |0      |0.0        |32.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |darter        |Duane Carter         |American          |1            |0        |0      |0.0        |12.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |dinsmore      |Duke Dinsmore        |American          |1            |0        |0      |0.0        |33.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |martin        |Eugène Martin        |French            |2            |0        |0      |0.0        |16.5                   |NULL                 |0.0                |0                 |
+|1950  |1950  |comotti       |Franco Comotti       |Italian           |1            |0        |0      |0.0        |20.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |rol           |Franco Rol           |Italian           |3            |0        |0      |0.0        |14.666666666666666     |NULL                 |0.0                |0                 |
+|1950  |1950  |agabashian    |Fred Agabashian      |American          |1            |0        |0      |0.0        |28.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |hartley       |Gene Hartley         |American          |1            |0        |0      |0.0        |16.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |crossley      |Geoff Crossley       |British           |2            |0        |0      |0.0        |12.5                   |NULL                 |0.0                |0                 |
+|1950  |1950  |george_connor |George Connor        |American          |1            |0        |0      |0.0        |8.0                    |NULL                 |0.0                |0                 |
+|1950  |1950  |guy_mairesse  |Guy Mairesse         |French            |1            |0        |0      |0.0        |11.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |schell        |Harry Schell         |American          |2            |0        |0      |0.0        |13.5                   |NULL                 |0.0                |0                 |
+|1950  |1950  |louveau       |Henri Louveau        |French            |1            |0        |0      |0.0        |19.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |banks         |Henry Banks          |American          |1            |0        |0      |0.0        |25.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |mcgrath       |Jack McGrath         |American          |1            |0        |0      |0.0        |14.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |holmes        |Jackie Holmes        |American          |1            |0        |0      |0.0        |23.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |hoyt          |Jerry Hoyt           |American          |1            |0        |0      |0.0        |21.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |rathmann      |Jim Rathmann         |American          |1            |0        |0      |0.0        |24.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |davies        |Jimmy Davies         |American          |1            |0        |0      |0.0        |17.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |jackson       |Jimmy Jackson        |American          |1            |0        |0      |0.0        |29.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |fry           |Joe Fry              |British           |1            |0        |0      |0.0        |10.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |kelly         |Joe Kelly            |Irish             |1            |0        |0      |0.0        |13.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |claes         |Johnny Claes         |Belgian           |6            |0        |0      |0.0        |10.5                   |NULL                 |0.0                |0                 |
+|1950  |1950  |mcdowell      |Johnny McDowell      |American          |1            |0        |0      |0.0        |18.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |gonzalez      |José Froilán González|Argentine         |2            |0        |0      |0.0        |14.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |wallard       |Lee Wallard          |American          |1            |0        |0      |0.0        |6.0                    |NULL                 |0.0                |0                 |
+|1950  |1950  |leslie_johnson|Leslie Johnson       |British           |1            |0        |0      |0.0        |21.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |villoresi     |Luigi Villoresi      |Italian           |3            |0        |0      |0.0        |10.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |hellings      |Mack Hellings        |American          |1            |0        |0      |0.0        |13.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |trintignant   |Maurice Trintignant  |French            |2            |0        |0      |0.0        |18.5                   |NULL                 |0.0                |0                 |
+|1950  |1950  |fohr          |Myron Fohr           |American          |1            |0        |0      |0.0        |11.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |pagani        |Nello Pagani         |Italian           |1            |0        |0      |0.0        |7.0                    |NULL                 |0.0                |0                 |
+|1950  |1950  |flaherty      |Pat Flaherty         |American          |1            |0        |0      |0.0        |10.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |pietsch       |Paul Pietsch         |German            |1            |0        |0      |0.0        |26.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |paul_russo    |Paul Russo           |American          |1            |0        |0      |0.0        |9.0                    |NULL                 |0.0                |0                 |
+|1950  |1950  |peter_walker  |Peter Walker         |British           |1            |0        |0      |0.0        |20.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |taruffi       |Piero Taruffi        |Italian           |1            |0        |0      |0.0        |13.0                   |NULL                 |0.0                |0                 |
+|1950  |1950  |levegh        |Pierre Levegh        |French            |3            |0        |0      |0.0        |10.0                   |NULL                 |0.0                |0                 |
++------+------+--------------+---------------------+------------------+-------------+---------+-------+-----------+-----------------------+---------------------+-------------------+------------------+
+only showing top 50 rows
+
+--- QUALITY CHECKS ---
+Rows = distinct season-driver pairs      | expected:    3,106 | actual:    3,106 | PASS
+Duplicated season-driver keys            | expected:        0 | actual:        0 | PASS
+Race entries = Silver result rows        | expected:   25,873 | actual:   25,873 | PASS
+Rows without driver reference            | expected:        0 | actual:        0 | PASS
+Columns containing NULL values           | expected:        0 | actual:        1 | CHECK
+
+--- WRITING GOLD TABLE ---
+Destination: s3a://user-n-remondelli-ece/formula1/gold/driver_performance
+Rows written (re-read from S3): 3,106
+========================================================================================
+GOLD TABLE driver_performance COMPLETED
+========================================================================================
