@@ -1,0 +1,30 @@
+========================================================================================
+FORMULA 1 - INDEPENDENT VERIFICATION WITH DUCKDB
+========================================================================================
+DuckDB version: 2.0.1
+Run at: 2026-12-10 14:16:22
+Raw source: verification_data/bronze (Bronze CSV)
+Spark result: verification_data/gold/season_overview (Gold Parquet)
+
+--- TOTALS (DuckDB on raw CSV vs Spark Gold) ---
+races                  | DuckDB:    1,149 | Spark:    1,149 | PASS
+entries                | DuckDB:   25,873 | Spark:   25,873 | PASS
+drivers                | DuckDB:    3,106 | Spark:    3,106 | PASS
+constructors           | DuckDB:    1,099 | Spark:    1,099 | PASS
+winning_drivers        | DuckDB:      407 | Spark:      407 | PASS
+winning_constructors   | DuckDB:      280 | Spark:      280 | PASS
+
+--- SPOT CHECKS (DuckDB) ---
+season | races | entries | drivers | constructors | winning_drivers | winning_constructors
+1950 | 7 | 160 | 81 | 24 | 3 | 2
+1988 | 16 | 421 | 35 | 18 | 3 | 2
+2020 | 17 | 340 | 23 | 10 | 5 | 4
+2023 | 22 | 440 | 22 | 10 | 3 | 2
+2025 | 24 | 479 | 21 | 10 | 4 | 3
+
+--- RESULT ---
+Seasons computed by DuckDB: 76
+Seasons in Spark Gold:      76
+Seasons with a difference:  0
+
+VERIFICATION PASSED: DuckDB (raw CSV) and Spark (Gold) give identical results

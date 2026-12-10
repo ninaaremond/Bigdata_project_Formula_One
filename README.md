@@ -41,6 +41,8 @@ spark-submit src/spark/05_gold_driver_performance.py
 spark-submit src/spark/06_gold_constructor_performance.py
 spark-submit src/spark/07_gold_qualifying_analysis.py
 aws s3 ls s3://$LAB_BUCKET_NAME/formula1/ --recursive --human-readable   # 6. check outputs
+# 7. Independent verification of Gold using DuckDB
+python src/verification/verify_duckdb.py
 ```
 - Logs: append `2>&1 | tee evidence/spark_evidence/<script>_evidence.txt` to keep a trace.
 - **Restart:** every script writes in `overwrite` mode, so any step can be re-run alone (Gold scripts only need Silver). On `403` / `InvalidAccessKeyId`, refresh the S3 credentials and re-run. If the VS Code window disconnects during a job (memory limit), run it in the background: `nohup spark-submit --driver-memory 768m <script> > <log> 2>&1 &`.
