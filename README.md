@@ -1,80 +1,49 @@
 # Formula 1 – Big Data Analytics Project
 
 ## Authors
-- **Zoé Bousquenaud**
-- **Nina Remondelli**
+- **BOUSQUENAUD Zoé**
+- **REMONDELLI Nina**
 
-## Project Objective
-
-**Research question:** How have Formula 1 performance and competitive dynamics evolved between 1950 and 2025 across drivers, constructors, qualifying sessions, circuits and race reliability?
-
-The project investigates five dimensions:
-1. Historical evolution of races, drivers and constructors.
-2. Driver and constructor performance across seasons and historical periods.
-3. Relationship between qualifying positions and race results.
-4. Performance patterns across circuits, countries and nationalities.
-5. Evolution of race finishes, retirements and reliability.
+## Prerequisites
+- An Onyxia account with an S3 bucket (`user-<namespace>`) and a **vscode-pyspark** service (Spark 4.3, Python 3, AWS CLI). The scripts fit the default 2 Gi memory limit.
+- Valid S3 credentials in the terminal: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`, `AWS_S3_ENDPOINT` (injected by Onyxia; if expired, copy a fresh block from *My account → Connect to storage*).
+- The 8 CSV files of the Kaggle dataset below, downloaded locally into `data/`.
 
 ## Dataset
+- **Name:** Formula 1 Complete Dataset (1950–2026) – **URL:** https://www.kaggle.com/datasets/patelris/formula-1-complete-dataset-1950-2026
+- **License:** CC BY 4.0 – **Downloaded:** 7 December 2026 – **Size:** 8 CSV files, ≈ 3.36 MB (43,369 rows)
+- **Tables:** results, qualifying, races, drivers, driver_standings, constructors, constructor_standings, circuits.
 
-- **Name:** Formula 1 Complete Dataset (1950–2026)
-- **Source:** [Kaggle – Formula 1 Complete Dataset](https://www.kaggle.com/datasets/patelris/formula-1-complete-dataset-1950-2026)
-- **Format:** 8 CSV files
-- **Extracted raw size:** approximately 3.36 MB
-- **Main analytical period:** 1950–2025
-- **Download date:** December the 7th 2026
-- **License:** [Attribution 4.0 International] (https://creativecommons.org/licenses/by/4.0/)
+## Problem statement
+How have Formula 1 performance and competitive dynamics evolved between 1950 and 2025 across drivers, constructors, qualifying sessions, circuits and race reliability? We build a Bronze → Silver → Gold pipeline with PySpark on Onyxia S3 and produce season-level and driver/constructor-level indicators (field size, distinct winners, wins, points, podiums, grid-to-finish gains). The 2026 season is excluded (incomplete); qualifying data starts in 1994 and the constructors' championship in 1958.
 
-The dataset contains race results, qualifying sessions, races, drivers, driver standings, constructors, constructor standings and circuits.
+## S3 paths
+| Layer | Path | Content |
+|---|---|---|
+| Bronze (raw) | `s3://<bucket>/formula1/bronze/` | 8 original CSV files, unchanged |
+| Silver | `s3://<bucket>/formula1/silver/<table>/` | 8 cleaned Parquet tables (43,185 rows) |
+| Gold | `s3://<bucket>/formula1/gold/<table>/` | `season_overview` (76 rows), `driver_performance` (3,106), `constructor_performance` (940), `qualifying_analysis` (10,973) |
 
-**Temporal limitations:** qualifying data starts in 1994; official constructor standings start in 1958. The 2026 season is excluded because it is incomplete in the downloaded dataset.
+`<bucket>` is the Onyxia namespace, e.g. `user-z-bousquenaud-ece` or `user-n-remondelli-ece`; the Spark scripts read it from `$KUBERNETES_NAMESPACE`.
 
-## Architecture and Storage
-
-The project follows a Medallion Architecture on Onyxia S3:
-
-- **Bronze:** eight original Kaggle CSV files, preserved without modification.
-- **Silver:** cleaned, typed and validated datasets produced with PySpark. The target model contains eight tables: `results`, `qualifying`, `races`, `drivers`, `driver_standings`, `constructors`, `constructor_standings` and `circuits`.
-- **Gold:** analytical datasets for seasonal performance, driver and constructor performance, qualifying versus race results, circuit analysis and reliability.
-- **Catalog and query engine:** Apache Iceberg, Polaris and Trino (planned).
-- **Independent validation:** DuckDB (planned).
-
-### S3 locations
-
-- **Bronze:** `s3://<ON YXIA_BUCKET>/formula1/bronze/`
-- **Silver:** `s3://<ONYXIA_BUCKET>/formula1/silver/`
-- **Gold:** `s3://<ONYXIA_BUCKET>/formula1/gold/`
-
-The first Silver implementation currently contains four Parquet tables covering 1958–2025. It is an intermediate version and will be extended to the complete eight-table model and the 1950–2025 analytical period. Bronze remains unchanged.
-
-## Project Structure
-
-```text
-Bigdata_project_Formula_One/
-├── README.md
-├── evidence/
-├── src/
-│   ├── spark/
-│   ├── trino/
-│   ├── verification/
-│   └── upload_bronze.sh
-└── k8s/
+## Reproduction
+Run from the repository root in the vscode-pyspark terminal:
+```bash
+git clone https://github.com/ninaaremond/Bigdata_project_Formula_One.git && cd Bigdata_project_Formula_One
+export LAB_BUCKET_NAME=$KUBERNETES_NAMESPACE
+aws s3 ls s3://$LAB_BUCKET_NAME/                         # 0. check S3 credentials
+bash src/upload_bronze.sh data                          # 1. Bronze: upload the 8 CSV files
+spark-submit src/spark/01_audit_bronze.py               # 2. audit raw data
+spark-submit src/spark/02_bronze_to_silver.py           # 3. Silver: clean, filter, PK/FK checks, write Parquet
+spark-submit src/spark/03_compare_bronze_silver.py      # 4. Bronze vs Silver comparison
+spark-submit src/spark/04_gold_season_overview.py       # 5. Gold tables
+spark-submit src/spark/05_gold_driver_performance.py
+spark-submit src/spark/06_gold_constructor_performance.py
+spark-submit src/spark/07_gold_qualifying_analysis.py
+aws s3 ls s3://$LAB_BUCKET_NAME/formula1/ --recursive --human-readable   # 6. check outputs
 ```
+- Logs: append `2>&1 | tee evidence/spark_evidence/<script>_evidence.txt` to keep a trace.
+- **Restart:** every script writes in `overwrite` mode, so any step can be re-run alone (Gold scripts only need Silver). On `403` / `InvalidAccessKeyId`, refresh the S3 credentials and re-run. If the VS Code window disconnects during a job (memory limit), run it in the background: `nohup spark-submit --driver-memory 768m <script> > <log> 2>&1 &`.
+- Details: `docs/BRONZE_TO_SILVER.md`, `docs/SILVER_TO_GOLD.md`; proofs of execution: `evidence/`.
 
-## Reproduction Procedure
-
-1. Download and extract the Kaggle dataset.
-2. Upload the eight original CSV files to the Bronze S3 prefix.
-3. Start the Onyxia `vscode-pyspark` environment and configure access to S3.
-4. Run the PySpark audit and Bronze-to-Silver transformation scripts.
-5. Validate row counts, schemas, keys, missing values and Bronze/Silver differences.
-6. Register the Silver Iceberg tables in Polaris.
-7. Use Trino to build the Gold analytical tables and answer the research questions.
-8. Run independent validation with DuckDB.
-9. Consult the `evidence/` directory for execution screenshots and verification results.
-
-See the scripts in `src/` for the exact commands and implementation details.
-
-## Technologies
-
-Python · PySpark · Apache Spark · Apache Iceberg · Polaris · Trino · DuckDB · S3 · Kubernetes · Onyxia
+**Stack:** S3 (Onyxia) · PySpark / Spark 4.3 · Parquet · DuckDB (independent verification).
