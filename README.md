@@ -15,7 +15,7 @@
 - **Tables:** results, qualifying, races, drivers, driver_standings, constructors, constructor_standings, circuits.
 
 ## Problem statement
-How have Formula 1 performance and competitive dynamics evolved between 1950 and 2025 across drivers, constructors, qualifying sessions, circuits and race reliability? We build a Bronze → Silver → Gold pipeline with PySpark on Onyxia S3 and produce season-level and driver/constructor-level indicators (field size, distinct winners, wins, points, podiums, grid-to-finish gains). The 2026 season is excluded (incomplete); qualifying data starts in 1994 and the constructors' championship in 1958.
+How has Formula 1 evolved from 1950 to 2025 in terms of season-level competition, geographical expansion and participation? How have driver and constructor performances changed over time, considering race results, championship achievements, consistency and dominance across seasons and decades? Since 1994, how closely has qualifying performance translated into race results, particularly regarding pole-position conversion and positions gained or lost during races?
 
 ## S3 paths
 | Layer | Path | Content |
